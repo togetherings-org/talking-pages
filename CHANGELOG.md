@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Edugame Kit 0.6.5 (was 0.4.0): the header's symbol buttons (⌨ ⓘ ⚙), the About panel, the text size choice in
+  Options, and the kit's newer fixes. Kolibri Games is now Edugame Hub, so the games page check works again.
+- The repositories moved to `togetherings-org`, and the site to faya.togetherings.org.
+
 ## 0.2.0
 
 - The builder can make a read-along book again from a read-along book: it takes out what the earlier build added
