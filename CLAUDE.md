@@ -17,7 +17,11 @@
 - 0 is a value: never test a time, index, level or score for truth (`if (!value)`).
 - Every word players see is in `lang/*.json`, in every language. Sentence case for everything (titles, buttons,
   labels too), plain words, active voice, and the Oxford comma in English lists.
-- Every update: bump `version` in `edugame.json`, add a CHANGELOG section (a plain `## X.Y.Z` heading), and run
+- Every update: add to the CHANGELOG, and run
   `edugame check .` and `python -m tests.e2e_browser`. GitHub also plays it in a real Kolibri and on the
   Edugame Hub games page.
+- **The version changes only in the first pull request after a release is published** (check the latest release
+  first), never again before the next release: a significant update bumps the minor number (0.6.0 to 0.7.0), a
+  smaller one only the patch (0.6.0 to 0.6.1). Later pull requests add to that version's CHANGELOG section (a
+  plain `## X.Y.Z` heading).
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).
