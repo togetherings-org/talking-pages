@@ -29,6 +29,11 @@ A read-along book is an ordinary **EPUB 3** book. Talking Pages adds nothing of 
 So the books also work in other reading systems that read Media Overlays aloud (Thorium Reader, Readium, Apple
 Books), and Talking Pages' reader opens read-along books made by other tools.
 
+## Accessibility
+
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what it does so that everyone can play it (the keyboard, screen
+readers, colour, text size, motion, and touch), and what it doesn't do yet.
+
 ## The reader
 
 `index.html`, `epub.js`, `reader.js`, and `reader.css`, with the fonts in `fonts/`. It reads the book straight from an

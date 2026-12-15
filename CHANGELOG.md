@@ -5,6 +5,7 @@
 - Edugame Kit 0.6.5 (was 0.4.0): the header's symbol buttons (⌨ ⓘ ⚙), the About panel, the text size choice in
   Options, and the kit's newer fixes. Kolibri Games is now Edugame Hub, so the games page check works again.
 - The repositories moved to `togetherings-org`, and the site to faya.togetherings.org.
+- Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what Talking Pages does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a tool) and a `subtitle` word.
 
 ## 0.2.0
 

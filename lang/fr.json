@@ -5,6 +5,7 @@
   },
   "title": "Talking Pages",
   "description": "Lis un livre pendant qu'on te le lit. Chaque mot s'allume quand il est prononcé. Touche un mot pour l'entendre et voir ce qu'il veut dire.",
+  "subtitle": "Livres lus à voix haute",
   "package.west_african_folk_tales": "West African Folk-Tales",
   "package.west_african_folk_tales_about": "Anansi l'araignée gagne le droit à toutes les histoires : le premier conte, lu à voix haute (en anglais).",
   "loading": "Chargement…",
