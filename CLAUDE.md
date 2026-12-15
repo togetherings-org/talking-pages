@@ -1,13 +1,13 @@
 # Notes for working on this repository
 
-- Talking Pages has two parts. The **reader** (`index.html`, `epub.js`, `reader.js`, `reader.css`) is an EduGame Kit
+- Talking Pages has two parts. The **reader** (`index.html`, `epub.js`, `reader.js`, `reader.css`) is an Edugame Kit
   game that reads EPUB 3 books with Media Overlays. The **builder** (`talking_pages/`, Python, MIT) makes those
   books from an e-book and its narration. Both use only existing standards (EPUB 3.3, Media Overlays, EPUB
   Dictionaries and Glossaries, W3C PLS, WN-LMF): never a file format or field of our own.
 - Every step of the builder works offline. Other programs (ffmpeg, espeak-ng, pandoc, Calibre's `ebook-convert`)
   are run as separate programs, never imported, so the builder stays MIT.
 - Builder changes: run `python -m pytest tests` (the last test builds the fixture book: about a minute).
-- The reader is a **Saved Game** made with EduGame Kit (github.com/togetherings-org/edugame-kit). Read the kit's
+- The reader is a **Saved Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit). Read the kit's
   docs/MAKING_GAMES.md, docs/HELPER.md (saving) and docs/SCORING.md (scores) before changing saving or scoring.
 - The game's files are at the top of the repository; `exclude` in `edugame.json` keeps the README, tests and other
   repository files out of the zip.
@@ -19,5 +19,5 @@
   labels too), plain words, active voice, and the Oxford comma in English lists.
 - Every update: bump `version` in `edugame.json`, add a CHANGELOG section (a plain `## X.Y.Z` heading), and run
   `edugame check .` and `python -m tests.e2e_browser`. GitHub also plays it in a real Kolibri and on the
-  Kolibri Games games page.
+  Edugame Hub games page.
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).

@@ -8,7 +8,7 @@ Talking Pages has two parts:
 
 - **The reader**: a web page that opens a read-along book and plays it. It works offline in Kolibri (as an HTML5
   app), Moodle and other learning systems, RACHEL, Kiwix, and on any web server. It is made with
-  [EduGame Kit](https://github.com/togetherings-org/edugame-kit), so it keeps each learner's place, speed, and saved
+  [Edugame Kit](https://github.com/togetherings-org/edugame-kit), so it keeps each learner's place, speed, and saved
   words.
 - **The builder** (`talking-pages`): a program that makes a read-along book from an e-book and its narration (a
   LibriVox recording, an m4b audiobook, or a teacher's own recording). Every step works offline, on a school's

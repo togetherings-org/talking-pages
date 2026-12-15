@@ -2,7 +2,7 @@
 
     python tools/reader_only.py OUT_FOLDER
 
-Needs EduGame Kit. Writes index.html, epub.js, reader.js, reader.css, the save helper (edugame.js and
+Needs Edugame Kit. Writes index.html, epub.js, reader.js, reader.css, the save helper (edugame.js and
 edugame-config.js), icon.svg, and fonts/. Open a book with index.html?book=<the book's folder on the same server>.
 """
 import os
