@@ -2,6 +2,7 @@
 
 ## 0.2.1
 
+- The icon's dark square has a lighter edge, so it shows on dark pages (Edugame Kit's docs/ICONS.md).
 - Edugame Kit 0.6.5 (was 0.4.0): the header's symbol buttons (⌨ ⓘ ⚙), the About panel, the text size choice in
   Options, and the kit's newer fixes. Kolibri Games is now Edugame Hub, so the games page check works again.
 - The repositories moved to `togetherings-org`, and the site to faya.togetherings.org.
