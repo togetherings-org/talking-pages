@@ -1,4 +1,4 @@
-# Publishes this game to GitHub Pages: a front page, and the game to play in the browser.
+# Publishes this game to GitHub Pages: the menu of books, and each book to read in the browser.
 # Made by "edugame new --github". The steps are Edugame Kit's (its game-pages.yml workflow), at
 # the kit release named after "@", which Dependabot keeps up to date (see build.yml).
 #
