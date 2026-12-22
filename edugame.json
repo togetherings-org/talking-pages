@@ -48,5 +48,6 @@
       }
     }
   ],
+  "pages": {"menu": {"page": "menu.html", "files": ["menu/*"]}},
   "catalogue": {"category": "tool", "kolibri": {"categories": ["reading_comprehension", "literacy"], "activities": ["read", "listen"]}, "themes": ["sierra-leone"], "players": "solo", "try_next": ["sparkle"]}
 }
