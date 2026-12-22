@@ -1,4 +1,8 @@
 # Changelog
+- **Text size:** the reader's text is now sized in `rem`, so the kit's Text size option (Larger, Largest) makes it bigger
+  too, the book's text included. The reader's own option for the book's text is now called **Book text size**, so the
+  two are easy to tell apart. At the largest sizes on a phone, the player's buttons wrap to another line rather than run
+  off the screen, and the page leaves room for the taller player. (#12)
 
 ## 0.2.1
 

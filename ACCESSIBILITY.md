@@ -22,10 +22,10 @@ we'd like to fix it.
 - **Screen readers:** the book's text is real text, so a screen reader can read it, and some changes are read out (`EduGame.say`).
 - **Motion:** movement stops when the device asks for less motion.
 - **Time:** there's no time limit.
+- **Text size:** the kit's Text size makes all of the reader's text bigger, and **Book text size** (Small to Extra large, in Options) makes the book's text bigger again on top of it.
 
 ## Known gaps
 
-- **Text size:** the reader's text is sized in pixels, so the Text size option doesn't make it bigger yet.
 - **Contrast:** `edugame check` notes a few colours that may be hard to see (the small icon buttons, "again", and the word list's notes).
 
 Edugame Kit's [docs/ACCESSIBILITY.md](https://github.com/togetherings-org/edugame-kit/blob/main/docs/ACCESSIBILITY.md)

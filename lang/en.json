@@ -59,7 +59,7 @@
   "def_missing": "This word isn't in the book's glossary.",
   "chapter_done": "End of the chapter.",
   "book_done": "You reached the end.",
-  "option.text_size": "Text size",
+  "option.text_size": "Book text size",
   "size.s": "Small",
   "size.m": "Medium",
   "size.l": "Large",

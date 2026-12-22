@@ -70,6 +70,33 @@ def check_reading(page, base):
     testing.check_keys_list(page, where=frame)
 
 
+def check_text_size(page, base, shots):
+    """The kit's Text size reaches the book's text (#12): at Largest, with Book text size at Extra large too, the
+    text is bigger and the reader still fits a phone."""
+    frame = testing.open_game(page, base)
+    frame.wait_for_function(READY)
+    size = "() => parseFloat(getComputedStyle(document.querySelector('#text')).fontSize)"
+    normal = frame.evaluate(size)
+    page.set_viewport_size({"width": 390, "height": 800})
+    frame.evaluate("document.documentElement.style.fontSize = '137.5%'")
+    largest = frame.evaluate(size)
+    assert largest > normal * 1.3, "the kit's Text size doesn't reach the book (%s px, then %s px)" % (normal, largest)
+    frame.evaluate("document.documentElement.style.setProperty('--zoom', 1.45)")
+    assert testing.fits(frame), "at the largest text sizes, the reader is wider than a phone"
+    # Every control in the player stays on screen (they wrap to another line rather than run off the edge).
+    off = frame.evaluate("""() => [].filter.call(document.querySelectorAll('.player button'), function (b) {
+        var r = b.getBoundingClientRect(); return r.width && r.right > document.documentElement.clientWidth + 1;
+    }).map(function (b) { return b.id || b.className; })""")
+    assert not off, "at the largest text sizes, these controls run off the screen: %s" % off
+    # The player doesn't cover the end of the chapter: the page leaves room below it.
+    room = frame.evaluate("""() => parseFloat(getComputedStyle(document.querySelector('.wrap')).paddingBottom)
+        >= document.querySelector('.player').getBoundingClientRect().height""")
+    assert room, "at the largest text sizes, the player covers the end of the text"
+    if shots:
+        page.screenshot(path=os.path.join(shots, "largest-text.png"))
+    page.set_viewport_size({"width": 1100, "height": 900})
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots", help="a folder for screenshots")
@@ -86,6 +113,7 @@ def main():
             check_languages(page, base, args.screenshots)
             testing.play_steps(page, base, ROOT, shots=args.screenshots)
             check_reading(page, base)
+            check_text_size(page, base, args.screenshots)
             browser.close()
     finally:
         server.shutdown()
