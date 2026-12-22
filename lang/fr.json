@@ -45,7 +45,7 @@
   "def_missing": "Ce mot n'est pas dans le glossaire du livre.",
   "chapter_done": "Fin du chapitre.",
   "book_done": "Tu es arrivé à la fin.",
-  "option.text_size": "Taille du texte",
+  "option.text_size": "Taille du texte du livre",
   "size.s": "Petite",
   "size.m": "Moyenne",
   "size.l": "Grande",
