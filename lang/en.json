@@ -10,7 +10,9 @@
     "speed_value": "The reading speed, like 1.2×. {n} is the number.",
     "credit_by": "Under the text: who wrote the book. {who} is their names, from the book.",
     "credit_read": "Under the text: who reads the book aloud. {who} is from the book.",
-    "def_missing": "Shown when a tapped word isn't in the book's glossary."
+    "def_missing": "Shown when a tapped word isn't in the book's glossary.",
+    "kit.menu": "On the website: the header's link back to the menu of books.",
+    "kit.menu_done": "On the website's menu of books: how many have been read to the end. {n} and {total} are numbers."
   },
   "_names": [
     "Talking Pages",
@@ -81,5 +83,11 @@
   "keys.t_speed": "Slower or faster",
   "keys.k_chapter": "P N",
   "keys.t_chapter": "Previous or next chapter",
-  "keys.hint": "Press ? to see every key."
+  "keys.hint": "Press ? to see every key.",
+  "kit.menu": "Books",
+  "kit.menu_heading": "Books",
+  "kit.menu_done": "{n} of {total} read",
+  "kit.keys_menu_move": "Go to the nearest book that way",
+  "kit.keys_menu_ends": "The first or last book",
+  "kit.keys_menu_number": "Open the book with that number"
 }

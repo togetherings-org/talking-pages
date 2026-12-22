@@ -67,5 +67,12 @@
   "keys.t_speed": "Plus lent ou plus rapide",
   "keys.k_chapter": "P N",
   "keys.t_chapter": "Chapitre précédent ou suivant",
-  "keys.hint": "Appuie sur ? pour voir toutes les touches."
+  "keys.hint": "Appuie sur ? pour voir toutes les touches.",
+  "kit.menu": "Livres",
+  "kit.menu_heading": "Livres",
+  "kit.menu_done": "{n} sur {total} lus",
+  "kit.menu_next": "Suivant",
+  "kit.keys_menu_move": "Aller au livre le plus proche dans ce sens",
+  "kit.keys_menu_ends": "Le premier ou le dernier livre",
+  "kit.keys_menu_number": "Ouvrir le livre qui porte ce numéro"
 }

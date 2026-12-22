@@ -9,7 +9,9 @@ we'd like to fix it.
 - **Light, dark, and automatic themes**, and **text size** (Normal, Larger, and Largest), in Options (⚙).
 - **High contrast** on the header and panels: text 4.5:1 against its background, and 3:1 for the edges of things to
   press, in both themes.
-- **A list of keys** (⌨, or the `?` key).
+- **How to play** (?, or the `?` key), with the reader's keys.
+- **The website's menu of books** works with the keyboard: the arrow keys move between books, and Home and End go
+  to the first and last.
 - **Screen reader names** for the header's buttons, in the player's language, and panels that keep the keyboard
   inside while they're open (Escape closes them).
 - **The player's language**, chosen in Options.
@@ -18,7 +20,7 @@ we'd like to fix it.
 
 - **Hear and read at once:** the book is read aloud, and the words are highlighted as they're read.
 - **Speed:** the reading speed can be changed from 0.5× to 2×.
-- **Keyboard:** Space plays and pauses, the arrows go back or forward 15 seconds, and − and + change the speed; the keys are in the list of keys. The word list and the contents are panels that keep the keyboard inside.
+- **Keyboard:** Space plays and pauses, the arrows go back or forward 15 seconds, and − and + change the speed; the keys are in How to play. The word list and the contents are panels that keep the keyboard inside.
 - **Screen readers:** the book's text is real text, so a screen reader can read it, and some changes are read out (`EduGame.say`).
 - **Motion:** movement stops when the device asks for less motion.
 - **Time:** there's no time limit.

@@ -6,7 +6,8 @@ system (Kolibri). The Build workflow runs it (game.yml's "browser-tests" input):
 
 Needs Edugame Kit and Playwright: pip install playwright && python -m playwright install chromium.
 It checks every language opens and fits a phone, plays tests/kolibri_play.py (the steps a real Kolibri
-plays later), and fails on any error or warning in the browser. Add the game's own checks in main().
+plays later), checks the website's menu of books and each book's page, and fails on any error or warning in
+the browser. Add the game's own checks in main().
 """
 import argparse
 import os
@@ -97,6 +98,71 @@ def check_text_size(page, base, shots):
     page.set_viewport_size({"width": 1100, "height": 900})
 
 
+def check_site(browser, shots):
+    """The website: it opens on the menu of books (with Download and the kit's footer), each book has its own
+    page with the header's link back to the menu, and old links to the book (play/<book>/) still work."""
+    import functools
+    import shutil
+    import tempfile
+    import threading
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+    from edugame import pages
+
+    book = GAME.packages()[0]["id"]
+    work = tempfile.mkdtemp(prefix="talking-pages-site-")
+    pages.build_pages(GAME, os.path.join(work, "site"), repo="togetherings-org/talking-pages")
+
+    class Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=os.path.join(work, "site")))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d/" % server.server_address[1]
+    try:
+        for scheme in ("light", "dark"):
+            page = browser.new_context(viewport={"width": 1000, "height": 900}, locale="en-US",
+                                       color_scheme=scheme).new_page()
+            page.goto(base)
+            page.wait_for_url("**/en/")
+            items = page.locator(".eg-menu-item")
+            items.first.wait_for()
+            assert items.count() == len(GAME.packages()), items.count()
+            page.locator("[data-eg=get] h2:has-text('Download Talking Pages')").wait_for()
+            assert page.locator("footer.eg-footer[data-eg=footer]").count() == 1
+            if shots:
+                page.screenshot(path=os.path.join(shots, "site-menu-%s.png" % scheme), full_page=True)
+            items.first.click()
+            page.wait_for_url("**/en/%s/" % book)
+            page.wait_for_function(READY)
+            assert page.locator(".eg-menu-link").inner_text().strip() == "Books"
+            assert page.locator(".credits [data-eg=views]").count() == 1
+            if shots:
+                page.screenshot(path=os.path.join(shots, "site-book-%s.png" % scheme))
+            page.locator(".eg-menu-link").click()
+            page.wait_for_url("**/en/")
+            page.close()
+        # French: the menu and the link back say books
+        page = browser.new_context(viewport={"width": 1000, "height": 900}, locale="fr-FR").new_page()
+        page.goto(base + "fr/%s/" % book)
+        page.wait_for_function(READY)
+        assert page.locator(".eg-menu-link").inner_text().strip() == "Livres"
+        page.close()
+        # An old link to the book, from when the website had a front page
+        phone = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, locale="en-US").new_page()
+        phone.goto(base + "play/%s/" % book)
+        phone.wait_for_url("**/en/%s/**" % book)
+        phone.wait_for_function(READY)
+        assert phone.evaluate("document.documentElement.scrollWidth") <= 390
+        if shots:
+            phone.screenshot(path=os.path.join(shots, "site-book-phone.png"))
+        phone.close()
+    finally:
+        server.shutdown()
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots", help="a folder for screenshots")
@@ -114,6 +180,7 @@ def main():
             testing.play_steps(page, base, ROOT, shots=args.screenshots)
             check_reading(page, base)
             check_text_size(page, base, args.screenshots)
+            check_site(browser, args.screenshots)
             browser.close()
     finally:
         server.shutdown()

@@ -1,8 +1,4 @@
 # Changelog
-- **Text size:** the reader's text is now sized in `rem`, so the kit's Text size option (Larger, Largest) makes it bigger
-  too, the book's text included. The reader's own option for the book's text is now called **Book text size**, so the
-  two are easy to tell apart. At the largest sizes on a phone, the player's buttons wrap to another line rather than run
-  off the screen, and the page leaves room for the taller player. (#12)
 
 ## 0.2.1
 
@@ -15,6 +11,17 @@
   icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
   wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
   (`secrets: inherit` in `pages.yml`).
+- **Text size:** the reader's text is now sized in `rem`, so the kit's Text size option (Larger, Largest) makes it bigger
+  too, the book's text included. The reader's own option for the book's text is now called **Book text size**, so the
+  two are easy to tell apart. At the largest sizes on a phone, the player's buttons wrap to another line rather than run
+  off the screen, and the page leaves room for the taller player. (#12)
+- **The website opens on a menu of books** (Edugame Kit's menu page), like Lit Typing's lessons, in place of the
+  front page. Each book has its own page, with the header's ‹ Books link back to the menu, and the menu ticks a book
+  once it's read to the end. Download and the kit's footer, with the page's views, are on the menu, and the views sit
+  beside the book's credits. Old links to a book (`play/<book>/`) go to its new page. The game id, the book's
+  package id and saves don't change.
+- **Edugame Kit 0.7.0** (was 0.6.7): the icon beside the name in the header, and How to play (?) in place of the
+  list of keys.
 
 ## 0.2.0
 
