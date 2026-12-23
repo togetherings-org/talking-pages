@@ -1,7 +1,10 @@
-# Talking Pages
+# <img src="icon.svg" alt="" width="32" height="32"> Talking Pages
 
-Read a book while it is read to you. Each word lights up as it's spoken; tap a word to hear it again and see what it
-means. Made for secondary school students (JSS and SSS) in West Africa who read English as a second language, and
+Read a book while it is read to you. Each word lights up as it's spoken. Tap a word to hear it and see what it means.
+
+**[Open it](https://faya.games/talking-pages/)** · [Download Talking Pages](https://github.com/togetherings-org/talking-pages/releases/latest) · [What's next](https://faya.games/plans/#talking-pages)
+
+Made for secondary school students (JSS and SSS) in West Africa who read English as a second language, and
 for anyone learning to read.
 
 Talking Pages has two parts:
@@ -159,3 +162,7 @@ python tools/clip_test.py OUT.epub   # how well the word timings fit the audio
 - The builder runs other programs, which keep their own licences: ffmpeg (LGPL or GPL), espeak-ng (GPL v3), pandoc
   (GPL), Calibre (GPL v3). It uses PocketSphinx (BSD), lxml (BSD), and, if installed, num2words (LGPL) and g2p_en
   (Apache 2.0).
+
+---
+
+A resource in [Faya Games](https://faya.games/), a project by [Togetherings](https://github.com/togetherings-org).
